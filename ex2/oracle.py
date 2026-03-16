@@ -1,8 +1,11 @@
+# Import library to read environment variables from a .env file
 from dotenv import load_dotenv
 import os
 
+
+# Function to load configuration from environment variables
 def load_config() -> dict:
-    # load_dotenv()
+    load_dotenv()
     return {
         "MATRIX_MODE": os.environ.get('MATRIX_MODE'),
         "DATABASE_URL": os.environ.get('DATABASE_URL'),
@@ -12,6 +15,7 @@ def load_config() -> dict:
     }
 
 
+# Function to check if any configuration is missin
 def check_config(config: dict) -> bool:
     missing = []
     for key, value in config.items():
@@ -24,14 +28,17 @@ def check_config(config: dict) -> bool:
         return True
 
 
+# Function to display the status of the configuration
 def display_status(config: dict) -> None:
     print("\nORACLE STATUS: Reading the Matrix...\n")
     print("Configuration loaded:")
     print(f"Mode: {config['MATRIX_MODE']}")
     print(f"Database: Connected to {config['DATABASE_URL']}")
-    print(f"API Access: {'Authenticated' if config['API_KEY'] else 'Not authenticated'}")
+    status = "Authenticated" if config['API_KEY'] else "Not authenticated"
+    print(f"API Access: {status}")
     print(f"Log Level: {config['LOG_LEVEL']}")
-    print(f"Zion Network: {'Online' if config['ZION_ENDPOINT'] else 'Offline'}")
+    status = "Online" if config['ZION_ENDPOINT'] else "Offline"
+    print(f"Zion Network: {status}")
     print()
     print("Environment security check:")
     print("[OK] No hardcoded secrets detected")
@@ -39,7 +46,12 @@ def display_status(config: dict) -> None:
     print("[OK] Production overrides available\n")
     print("The Oracle sees all configurations.")
 
+
+# Run the script only if this file is executed directly
 if __name__ == "__main__":
-    config = load_config()
-    if check_config(config):
-        display_status(config)
+    try:
+        config = load_config()
+        if check_config(config):
+            display_status(config)
+    except Exception as e:
+        print(f"error : {e}")

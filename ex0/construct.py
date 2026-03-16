@@ -3,7 +3,7 @@ import os
 
 
 # Function to check if we are inside a virtual environment
-def construct():
+def construct() -> None:
     # If prefix and base_prefix are the same
     # we are NOT in a virtual environment
     if sys.prefix == sys.base_prefix:

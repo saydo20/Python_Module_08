@@ -11,7 +11,7 @@ except ImportError:
 
 
 # Function to check if required libraries are installed
-def check_dependencies():
+def check_dependencies() -> None:
     print("\nLOADING STATUS: Loading programs...\n")
 
     missing = []
@@ -73,7 +73,7 @@ if __name__ == "__main__":
 
 
 # Function to generate random data (simulation)
-def generate_matrix_data():
+def generate_matrix_data() -> tuple[list, list]:
     print("Analyzing Matrix data...")
     print("Processing 1000 data points...")
 
@@ -95,7 +95,7 @@ def analyze_data(
 
 
 # Function to visualize the data using matplotlib
-def visualize_data(data_frame: pandas.DataFrame):
+def visualize_data(data_frame: pandas.DataFrame) -> None:
     plt.plot(data_frame['time'], data_frame['signal'])
     plt.savefig('matrix_analysis.png')
     plt.close()
